@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Associado - AJILHA</title>
+    <link rel="stylesheet" href="css/style-perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img style= "width: 80px; padding-right: 10px;" src="images/logo.png" alt="Logo">
+                    <span>Ajilha</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre</a></li>
+                    <li class="nav-item"><a href="index.html#contato" class="nav-link">Contato</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Passeios <i class="fas fa-caret-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Castelhanos</a></li>
+                            <li><a href="#">Citytour</a></li>
+                            <li><a href="#">Cachoeiras</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="associados.html" class="nav-link">Associados</a></li>
+                    <li class="nav-item"><a href="galeria.html" class="nav-link">Galeria</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="perfil-section" style="padding: 5rem 0; background: #f8f9fa;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Perfil do Associado</h2>
+                    <p id="perfil-subtitle">Conheça mais sobre o associado e seus serviços de turismo de aventura em Ilhabela.</p>
+                </div>
+
+                <div class="perfil-content" style="display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start;">
+                    <div class="perfil-logo">
+                        <img id="perfil-logo" src="https://via.placeholder.com/300x200" alt="Logo do Associado" style="width: 100%; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    </div>
+                    <div class="perfil-info">
+                        <h3 id="perfil-nome">Carregando...</h3>
+                        <p id="perfil-descricao">Carregando descrição...</p>
+                        <p id="perfil-telefone"><strong>Telefone:</strong> Carregando...</p>
+                        <p id="perfil-cnpj"><strong>CNPJ:</strong> Carregando...</p>
+                        <a id="perfil-whatsapp" href="#" class="btn btn-primary whatsapp-btn" target="_blank" rel="noopener noreferrer" style="display: none;">
+                            <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <section class="galeria-perfil" style="margin-top: 4rem;">
+                    <div class="section-header">
+                        <h2>Galeria</h2>
+                        <p>Fotos das aventuras e paisagens exploradas pelo associado.</p>
+                    </div>
+                    <div class="galeria-grid" id="perfil-galeria" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <!-- Galeria será preenchida dinamicamente -->
+                    </div>
+                </section>
+
+                <div class="cta-buttons" style="text-align: center; margin-top: 3rem;">
+                    <a href="associados.html" class="btn btn-secondary">Voltar para Associados</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">Ajilha</a>
+                    <p>Associação de profissionais dedicados ao turismo de aventura em Ilhabela</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="associados.html">Associados</a></li>
+                        <li><a href="index.html#sobre">Sobre</a></li>
+                        <li><a href="index.html#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Ilhabela - SP</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp dos Associados</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 AJILHA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/associados-data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Função para carregar dados do associado com base no parâmetro da URL
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const slug = urlParams.get('associado');
+            const associado = associados.find(a => a.slug === slug);
+
+            if (associado) {
+                // Preencher informações do associado
+                document.getElementById('perfil-nome').textContent = associado.nome;
+                document.getElementById('perfil-descricao').textContent = associado.descricao;
+                document.getElementById('perfil-telefone').innerHTML = `<strong>Telefone:</strong> ${associado.telefone}`;
+                document.getElementById('perfil-cnpj').innerHTML = `<strong>CNPJ:</strong> ${associado.cnpj}`;
+
+                document.getElementById('perfil-logo').src = associado.logo;
+                document.getElementById('perfil-logo').alt = `Logo de ${associado.nome}`;
+                document.getElementById('perfil-subtitle').textContent = `Conheça mais sobre ${associado.nome} e seus serviços de turismo de aventura em Ilhabela.`;
+
+                // Configurar botão WhatsApp
+                const whatsappBtn = document.getElementById('perfil-whatsapp');
+                if (associado.whatsapp) {
+                    whatsappBtn.href = associado.whatsapp;
+                    whatsappBtn.style.display = 'inline-flex';
+                } else {
+                    whatsappBtn.style.display = 'none';
+                }
+
+                // Preencher galeria
+                const galeriaGrid = document.getElementById('perfil-galeria');
+                galeriaGrid.innerHTML = ''; // Limpar galeria
+                associado.galeria.forEach((foto, index) => {
+                    const galeriaItem = document.createElement('div');
+                    galeriaItem.className = 'galeria-item';
+                    galeriaItem.innerHTML = `<img src="${foto}" alt="Foto ${index + 1} - ${associado.nome}">`;
+                    galeriaGrid.appendChild(galeriaItem);
+                });
+
+                // Reaplicar observer para animações da galeria
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('fade-in');
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+                document.querySelectorAll('.galeria-item').forEach(item => observer.observe(item));
+            } else {
+                // Caso o associado não seja encontrado
+                document.getElementById('perfil-nome').textContent = 'Associado não encontrado';
+                document.getElementById('perfil-descricao').textContent = 'Desculpe, o associado solicitado não foi encontrado.';
+                document.getElementById('perfil-telefone').style.display = 'none';
+                document.getElementById('perfil-whatsapp').style.display = 'none';
+                document.getElementById('perfil-galeria').innerHTML = '<p>Nenhuma foto disponível.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
